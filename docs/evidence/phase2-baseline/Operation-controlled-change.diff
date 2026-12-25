@@ -1,0 +1,13 @@
+--- Phase2-baseline/src/ATM/Operation.java
++++ Enhanced/src/ATM/Operation.java
+@@ -46,6 +46,10 @@
+ 			public void actionPerformed(ActionEvent e) {
+ 				double amountIn = Double.parseDouble(amount.getText());
+ 				if (operation.equals("Deposit")) {
++					if (!Double.isFinite(amountIn) || amountIn <= 0) {
++						JOptionPane.showMessageDialog(frame, "Amount must be a positive finite number");
++						return;
++					}
+ 					Transaction transaction = new Transaction(amountIn, user);
+ 					transaction.setID(TransactionsDatabase.getNextID(database));
+ 					user.setBalance(user.getBalance()+amountIn);
